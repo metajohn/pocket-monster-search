@@ -16,12 +16,11 @@ export default function App() {
     }
     const controller = new AbortController();
 
-    setLoading(true);about:blank#blocked
+    setLoading(true);
     setError(null);
 
-    // 2. Fetch the data
     fetch(`https://pokeapi.co/api/v2/pokemon/${pokemonName.toLowerCase()}`, {
-      signal: controller.signal, // Link the cancel token to this request
+      signal: controller.signal,
     })
       .then((response) => {
         if (!response.ok) {
@@ -35,7 +34,6 @@ export default function App() {
       })
       .catch((err) => {
         if (err.name !== 'AbortError') {
-          // Ignore aborted requests
           setError(err.message);
           setLoading(false);
           setPokemonData(null);
@@ -65,7 +63,7 @@ export default function App() {
         <div style={{ marginTop: '20px' }}>
           <h2>{pokemonData.name.toUpperCase()}</h2>
           <img src={pokemonData.sprites.front_default} alt={pokemonData.name} />
-          <p>Weight: {pokemonData.weight}</p>
+          <p>Weight: {pokemonData.weight}(hg)</p>
         </div>
       )}
     </div>
