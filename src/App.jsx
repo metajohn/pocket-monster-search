@@ -63,6 +63,7 @@ export default function App() {
         <div style={{ marginTop: '20px' }}>
           <h2>{pokemonData.name.toUpperCase()}</h2>
           <img src={pokemonData.sprites.front_default} alt={pokemonData.name} />
+          <p>Height: {pokemonData.height}(dm)</p>
           <p>Weight: {pokemonData.weight}(hg)</p>
         </div>
       )}
